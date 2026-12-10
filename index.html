@@ -35,6 +35,8 @@ a{color:inherit}
 .app{display:grid;grid-template-columns:minmax(300px,410px) 1fr;gap:clamp(10px,1.6vw,24px);height:100vh;padding:clamp(8px,1.4vh,16px) clamp(10px,1.6vw,22px);max-width:1500px;margin:0 auto}
 /* ---- ひだりの パネル ---- */
 .side{display:flex;flex-direction:column;gap:10px;min-height:0;overflow:auto;padding-bottom:4px;scrollbar-width:thin}
+.isl{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:4px 14px;border-radius:999px;background:var(--paper);color:var(--ink);font-weight:700;font-size:.82em;text-decoration:none;box-shadow:0 3px 0 rgba(43,33,64,.18);flex:none}
+.isl:hover{background:#fff}
 .head{display:flex;gap:10px;align-items:center}
 .qr{flex:none;background:#fff;border-radius:12px;padding:5px 5px 3px;text-align:center;box-shadow:0 3px 0 rgba(43,33,64,.18);width:clamp(70px,6.4vw,92px)}
 .qr img{display:block;width:100%;height:auto;image-rendering:pixelated}
@@ -134,6 +136,8 @@ h1 small{display:block;font-size:.5em;color:#c8602a;letter-spacing:.08em;margin-
 .ico{display:block;overflow:visible}
 @media (max-width:820px),(max-aspect-ratio:1/1){
   .app{grid-template-columns:1fr;height:auto}
+  .app{position:relative}
+  .isl{position:absolute;top:10px;left:12px;z-index:5;align-self:auto;min-height:40px}
   .mapwrap{order:-1}
   #map{max-height:none;height:auto}
   .side{overflow:visible}
@@ -150,6 +154,7 @@ h1 small{display:block;font-size:.5em;color:#c8602a;letter-spacing:.08em;margin-
 </svg>
 <div class="app">
   <aside class="side">
+    <a class="isl" href="https://heino-naka.github.io/asobi-jima/?back=1">🏝️ あそび島へ もどる</a>
     <div class="head">
       <div class="qr"><img src="data:image/png;base64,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" alt="このページの QRコード" width="200" height="200"><span>QRで ひらく</span></div>
       <div><h1><small>茨城の町をめぐろう</small>いばらきタイピング<span class="nb">探検MAP</span></h1>
