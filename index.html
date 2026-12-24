@@ -133,6 +133,11 @@ h1 small{display:block;font-size:.5em;color:#c8602a;letter-spacing:.08em;margin-
 .modal h3{font-size:1.25em;margin-bottom:6px}
 .modal ul{margin:6px 0 10px 1.3em}
 .modal .close{display:block;margin:10px auto 0;background:var(--sun);color:#fff;border-radius:12px;padding:10px 26px;font-weight:700;box-shadow:0 4px 0 #c8602a}
+.mado{border-top:2px dashed #d9b84a;margin-top:10px;padding-top:10px}
+.mado h4{font-size:1.1em;margin-bottom:2px}
+.mado p{font-size:.9em;line-height:1.7}
+.madobtn{display:flex;align-items:center;justify-content:center;min-height:46px;margin:10px 0 4px;padding:8px 14px;border-radius:12px;background:#fff;border:2px solid var(--line);font-weight:700;text-decoration:none}
+.madobtn:hover{background:#fff3dd}
 .ico{display:block;overflow:visible}
 @media (max-width:820px),(max-aspect-ratio:1/1){
   .app{grid-template-columns:1fr;height:auto}
@@ -177,7 +182,7 @@ h1 small{display:block;font-size:.5em;color:#c8602a;letter-spacing:.08em;margin-
     </div>
     <aside class="notice" aria-label="このページについてのおしらせ">
       <b>📝 このゲームについて</b>
-      <p>「いばらきタイピング探検」は、<a href="https://heino-naka.github.io/" target="_blank" rel="noopener">へいなか</a>が<b>個人で作ったゲーム</b>です。そのため、ことばの読みや説明などに、多少の不備や間違いがあるかもしれません。お気づきの点は、作者までお知らせください。</p>
+      <p>「いばらきタイピング探検」は、<a href="https://heino-naka.github.io/" target="_blank" rel="noopener">へいなか</a>が<b>個人で作ったゲーム</b>です。そのため、ことばの読みや説明などに、多少の不備や間違いがあるかもしれません。お気づきの点は、下の「おうちの人・先生へ」の中の窓口からお知らせください。</p>
     </aside>
     <div class="tools">
       <button class="tbtn" id="aboutBtn">📘 おうちの人・先生へ</button>
@@ -454,10 +459,19 @@ $('aboutBtn').onclick=()=>{
   <li>地図の色は、<b>同じ端末・同じブラウザ</b>で 遊んだ 記録から つきます。べつの パソコンや シークレットモードでは 反映されません。</li>
   <li>色の段階：あそんだ ／ ${TH(GAMES[0])[0]}点以上（6つめの しょうごう）で 色が こくなる ／ ${TH(GAMES[0])[1]}点以上（10個めの しょうごう＝マスター）で 金の ふち。点数は、3つの コースの 中の <b>いちばん 高い 1回の 点数</b>です。町名カードを ぜんぶ 集めて しょうしょを もらうと、🚩 の はたが たちます（色とは べつ）。</li>
   <li>ゲームは キーボードで 遊ぶので、パソコン・Chromebook 向けです。</li>
-  <li><b>個人制作のゲームです。</b>作者（へいなか）が 1人で 作っているため、内容に 多少の 不備や 間違いが あるかもしれません。お気づきの 点は、作者まで お知らせください。</li></ul>
+  <li><b>個人制作のゲームです。</b>作者（へいなか）が 1人で 作っているため、内容に 多少の 不備や 間違いが あるかもしれません。お気づきの 点は、下の 窓口から お知らせください。</li></ul>
+  <section class="mado" id="madoguchi" aria-labelledby="madoTitle"><h4 id="madoTitle">📮 ご意見・訂正の窓口</h4>
+  <p>窓口は2つあります。どちらもGoogleフォームが新しいタブで開きます。大人の方がご記入ください。</p>
+  <a class="madobtn" href="https://forms.gle/zz7LvgK6tnYHThok8" target="_blank" rel="noopener">✏️ ご意見・修正のお願い</a>
+  <p><b>保護者の方・先生へ。</b>読みや説明の間違い、追加してほしい言葉をお知らせください。個別のお返事はお約束できません。内容を確認し、年に1〜2回の更新でまとめて反映します。</p>
+  <a class="madobtn" href="https://forms.gle/H4izdTJyn8AEnPMU7" target="_blank" rel="noopener">🏠 掲載の削除・訂正のご依頼</a>
+  <p><b>載っているお店・施設・団体の方へ。</b>掲載を取りやめたいとき、内容を直したいときはこちらです。確認して、お返事します。</p></section>
   <p style="font-size:.85em;color:var(--ink2)">地図：国土数値情報（行政区域データ）国土交通省 を加工して作成。</p>
   <button class="close" onclick="document.getElementById('modal').classList.remove('on')">とじる</button>`;
   $('modal').classList.add('on')};
+// 各版の「おうちの人・先生へ」から #madoguchi で 来たら、窓口を ひらく
+function openMado(){if(location.hash!=='#madoguchi')return;$('aboutBtn').onclick();$('madoguchi').scrollIntoView({block:'start'})}
+window.addEventListener('hashchange',openMado);
 $('modal').addEventListener('click',e=>{if(e.target.id==='modal')$('modal').classList.remove('on')});
 
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toast.tm);toast.tm=setTimeout(()=>t.classList.remove('on'),2600)}
@@ -481,6 +495,7 @@ function refresh(){readAll();paintTowns();drawBadges();applyVB();drawSteps();ren
 drawSea(); drawTowns(); refresh(); renderSnd(); viewFull(true);
 if(DEMO){const d=document.createElement('div');d.className='demo';d.textContent='デモ表示（ほんとうの 記録は つかっていません）';document.body.appendChild(d)}
 celebrate();
+openMado();
 window.addEventListener('storage',e=>{if(!e.key||/_typing_|ibaraki_typing_map/.test(e.key)){refresh();celebrate()}});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){refresh();celebrate()}});
 </script>
