@@ -898,19 +898,20 @@ const WORDS = [
  {"k":"高萩市","r":"たかはぎし","lv":1,"ic":"📍","rar":1,"go":"town","cat":"shi","f":"","id":329,"card":false,"nr":1},
  {"k":"常陸太田市","r":"ひたちおおたし","lv":2,"ic":"📍","rar":1,"go":"town","cat":"shi","f":"","id":330,"card":false,"nr":1},
  {"k":"東海村","r":"とうかいむら","lv":2,"ic":"📍","rar":1,"go":"town","cat":"shi","f":"","id":331,"card":false,"nr":1},
- {"k":"茨城県","r":"いばらきけん","lv":1,"ic":"📍","rar":1,"go":"place","cat":"shi","f":"","id":332,"card":false},
- {"k":"北関東","r":"きたかんとう","lv":1,"ic":"📍","rar":1,"go":"place","cat":"shi","f":"","id":333,"card":false},
- {"k":"県北","r":"けんほく","lv":1,"ic":"📍","rar":1,"go":"place","cat":"shi","f":"","id":334,"card":false},
- {"k":"県央","r":"けんおう","lv":1,"ic":"📍","rar":1,"go":"place","cat":"shi","f":"","id":335,"card":false},
- {"k":"県南","r":"けんなん","lv":1,"ic":"📍","rar":1,"go":"place","cat":"shi","f":"","id":336,"card":false},
- {"k":"県西","r":"けんせい","lv":1,"ic":"📍","rar":1,"go":"place","cat":"shi","f":"","id":337,"card":false},
- {"k":"鹿行","r":"ろっこう","lv":1,"ic":"📍","rar":1,"go":"place","cat":"shi","f":"茨城県の 南東の 地いきの よび名。{鉾田|ほこた}市・{鹿嶋|かしま}市・{神栖|かみす}市・{行方|なめがた}市・{潮来|いたこ}市が あるよ。","id":338},
- {"k":"茨城県日立市","r":"いばらきけんひたちし","lv":3,"ic":"📍","rar":1,"go":"place","cat":"shi","f":"","id":339,"card":false},
- {"k":"学校","r":"がっこう","lv":1,"ic":"📍","rar":1,"go":"thing","cat":"life","f":"","id":340,"card":false},
- {"k":"小学校","r":"しょうがっこう","lv":1,"ic":"📍","rar":1,"go":"thing","cat":"life","f":"","id":341,"card":false},
- {"k":"中学校","r":"ちゅうがっこう","lv":2,"ic":"📍","rar":1,"go":"thing","cat":"life","f":"","id":342,"card":false},
- {"k":"探検","r":"たんけん","lv":1,"ic":"📍","rar":1,"go":"thing","cat":"life","f":"","id":343,"card":false},
- {"k":"タイピング探検","r":"たいぴんぐたんけん","lv":2,"ic":"📍","rar":1,"go":"thing","cat":"life","f":"","id":344,"card":false}
+ {"k":"那珂市","r":"なかし","lv":1,"ic":"📍","rar":1,"go":"town","cat":"shi","f":"","id":332,"card":false,"nr":1},
+ {"k":"茨城県","r":"いばらきけん","lv":1,"ic":"📍","rar":1,"go":"place","cat":"shi","f":"","id":333,"card":false},
+ {"k":"北関東","r":"きたかんとう","lv":1,"ic":"📍","rar":1,"go":"place","cat":"shi","f":"","id":334,"card":false},
+ {"k":"県北","r":"けんほく","lv":1,"ic":"📍","rar":1,"go":"place","cat":"shi","f":"","id":335,"card":false},
+ {"k":"県央","r":"けんおう","lv":1,"ic":"📍","rar":1,"go":"place","cat":"shi","f":"","id":336,"card":false},
+ {"k":"県南","r":"けんなん","lv":1,"ic":"📍","rar":1,"go":"place","cat":"shi","f":"","id":337,"card":false},
+ {"k":"県西","r":"けんせい","lv":1,"ic":"📍","rar":1,"go":"place","cat":"shi","f":"","id":338,"card":false},
+ {"k":"鹿行","r":"ろっこう","lv":1,"ic":"📍","rar":1,"go":"place","cat":"shi","f":"茨城県の 南東の 地いきの よび名。{鉾田|ほこた}市・{鹿嶋|かしま}市・{神栖|かみす}市・{行方|なめがた}市・{潮来|いたこ}市が あるよ。","id":339},
+ {"k":"茨城県日立市","r":"いばらきけんひたちし","lv":3,"ic":"📍","rar":1,"go":"place","cat":"shi","f":"","id":340,"card":false},
+ {"k":"学校","r":"がっこう","lv":1,"ic":"📍","rar":1,"go":"thing","cat":"life","f":"","id":341,"card":false},
+ {"k":"小学校","r":"しょうがっこう","lv":1,"ic":"📍","rar":1,"go":"thing","cat":"life","f":"","id":342,"card":false},
+ {"k":"中学校","r":"ちゅうがっこう","lv":2,"ic":"📍","rar":1,"go":"thing","cat":"life","f":"","id":343,"card":false},
+ {"k":"探検","r":"たんけん","lv":1,"ic":"📍","rar":1,"go":"thing","cat":"life","f":"","id":344,"card":false},
+ {"k":"タイピング探検","r":"たいぴんぐたんけん","lv":2,"ic":"📍","rar":1,"go":"thing","cat":"life","f":"","id":345,"card":false}
 ];
 const PLAY=WORDS.filter(w=>!w.off); // off:1 は おやすみ中の ことば（行と idは のこし、出題も カードも しない）
 const CARDS=PLAY.filter(w=>w.card!==false); // ガチャで でる カード（タイピングだけの ことばも ある）
