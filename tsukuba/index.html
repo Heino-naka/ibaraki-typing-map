@@ -1049,15 +1049,15 @@ const T = {};
  'にゃ:nya,にゅ:nyu,にょ:nyo,ひゃ:hya,ひゅ:hyu,ひょ:hyo,みゃ:mya,みゅ:myu,みょ:myo,りゃ:rya,りゅ:ryu,りょ:ryo,'+
  'ぎゃ:gya,ぎゅ:gyu,ぎょ:gyo,じゃ:ja|zya|jya,じゅ:ju|zyu|jyu,じょ:jo|zyo|jyo,じぇ:je|zye|jye,'+
  'びゃ:bya,びゅ:byu,びょ:byo,ぴゃ:pya,ぴゅ:pyu,ぴょ:pyo,てぃ:thi,でぃ:dhi,ふぁ:fa,ふぃ:fi,ふぇ:fe,ふぉ:fo,うぃ:wi,うぇ:we'
-).split(',').forEach(p=>{const [k,v]=p.split(':');const a=v.split('|');
-  // 「き」+「ゃ」のように わけて うっても OK
-  for(const x of T[k[0]])for(const y of T[k[1]])a.push(x+y);T[k]=a});
+).split(',').forEach(p=>{const [k,v]=p.split(':');T[k]=v.split('|')}); // 「き」+「ゃ」のように わけて うつ形は つかわない
 
 function toHira(s){return s.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60))}
+const KEN_ALT={'しょ':'じょ','じょ':'しょ'}; // 研究所は「けんきゅうしょ」「けんきゅうじょ」の どちらで うっても OK
 function makeUnits(kana){
   const s=toHira(kana).replace(/[・\s]/g,''); const u=[];
   for(let i=0;i<s.length;i++){
     const two=s.substr(i,2);
+    if(KEN_ALT[two]&&s.slice(0,i).endsWith('けんきゅう')){const a=KEN_ALT[two];u.push({k:two,c:[...T[two],...T[a]],alt:a});i++;continue}
     if(two.length===2&&T[two]&&'ぁぃぅぇぉゃゅょ'.includes(two[1])){u.push({k:two,c:T[two].slice()});i++;continue}
     if(s[i]==='っ'||s[i]==='ん'){u.push({k:s[i],c:[]});continue}
     if(/[0-9?？!！]/.test(s[i])){const d=s[i]==='？'?'?':s[i]==='！'?'!':s[i];u.push({k:s[i],c:[d],up:true});continue} // 数字と ？（？は Shift+/）
@@ -1104,7 +1104,10 @@ function guide(m){
   });
   return {typed,rest};
 }
-function kanaDone(m){return m.u.slice(0,m.i).map(u=>u.k).join('')}
+function isAlt(u,b){return !!u.alt&&!!b&&!T[u.k].some(c=>c.startsWith(b))} // 読みと ちがうほうで うっている
+function kanaDone(m){return m.u.slice(0,m.i).map(u=>isAlt(u,u.ch)?u.alt:u.k).join('')}
+function kanaAll(m,kana){const j=m.u.findIndex((u,i)=>isAlt(u,i<m.i?u.ch:i===m.i?m.buf:'')); if(j<0) return kana; const n=m.u.slice(0,j).reduce((a,u)=>a+u.k.length,0); return kana.slice(0,n)+m.u[j].alt+kana.slice(n+2)}
+function altGap(m){const u=m.u[m.i-1]; if(!u||u.even||!isAlt(u,u.ch)) return 0; u.even=true; return u.c[0].length-u.ch.length} // 案内の うちかたとの キーの数の さ
 // スコア
 function keyPoint(combo,lv){return Math.round(5*Math.min(3,1+Math.floor(combo/25))*(LV_MUL[lv]||1))} // はやさより せいかくさ：1もじの てんは ひかえめ
 function wordBonus(m,noMiss,lv){return Math.round((m.u.length*3+(noMiss?60:0))*(LV_MUL[lv]||1))} // ノーミスで うてると おおきい
@@ -1502,7 +1505,7 @@ function fmt(t){return esc(t).replace(/\{([^|{}]+)\|([^{}]+)\}/g,'<ruby>$1<rt>$2
 function renderWord(){
   const w=G.w,m=G.m,g=guide(m),dk=kanaDone(m);
   $('wic').innerHTML=iconHTML(w); $('wkanji').textContent=w.k;
-  const kana=toHira(w.r); $('wkana').innerHTML='<span class="d">'+esc(dk)+'</span>'+esc(kana.slice(dk.length));
+  const kana=kanaAll(m,toHira(w.r)); $('wkana').innerHTML='<span class="d">'+esc(dk)+'</span>'+esc(kana.slice(dk.length));
   $('roma').innerHTML='<span class="t">'+esc(g.typed)+'</span>'+(g.rest?'<span class="n">'+esc(g.rest[0])+'</span><span class="r">'+esc(g.rest.slice(1))+'</span>':'');
   fitWord();
   $('cap').textContent=g.rest?(g.rest[0]==='-'?'ー':g.rest[0]):'';
@@ -1527,7 +1530,9 @@ function handleChar(ch){
   ch=ch.replace(/[\uff01-\uff5e]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xfee0)).replace(/ー/,'-');
   if(!/^[a-zA-Z0-9?!\-]$/.test(ch)) return;
   if(press(G.m,ch)){
-    G.score+=keyPoint(G.combo,G.lv); G.combo++; G.ok++; G.maxCombo=Math.max(G.maxCombo,G.combo); SE.key(G.combo); if(!G.practice&&[10,25,50,100,150,200].includes(G.combo)) setTimeout(()=>SE.combo(),60);
+    G.score+=keyPoint(G.combo,G.lv); G.combo++; G.ok++;
+    for(let d=altGap(G.m);d;d-=Math.sign(d)){ if(d>0){G.score+=keyPoint(G.combo,G.lv);G.combo++;G.ok++} else {G.combo--;G.ok--;G.score-=keyPoint(G.combo,G.lv)} } // 「しょ」「じょ」で てんすうを かえない
+    G.maxCombo=Math.max(G.maxCombo,G.combo); SE.key(G.combo); if(!G.practice&&[10,25,50,100,150,200].includes(G.combo)) setTimeout(()=>SE.combo(),60);
     if(isDone(G.m)){
       const b=wordBonus(G.m,!G.miss,G.lv); G.score+=b; G.words.push(G.w);
       if(G.practice){ if(!G.miss){flash('ノーミス！','var(--sun)');SE.perfect()} else SE.word(); if(G.words.length>=G.total){endPractice();return} }
