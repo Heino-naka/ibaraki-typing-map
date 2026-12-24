@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>茨城町タイピング探検</title>
-<meta name="description" content="ひぬまの町・茨城町のことばを打って、ふるさとカードを集めるタイピングゲーム。町名・名所・学校・名物など204枚のカードがガチャで手に入る。無料・登録なし・端末内で完結。">
+<meta name="description" content="ひぬまの町・茨城町のことばを打って、ふるさとカードを集めるタイピングゲーム。町名・名所・学校・名物など200枚のカードがガチャで手に入る。無料・登録なし・端末内で完結。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://heino-naka.github.io/ibaraki-typing-map/ibaraki-machi/">
 <link rel="canonical" href="https://heino-naka.github.io/ibaraki-typing-map/ibaraki-machi/">
@@ -634,7 +634,7 @@ const WORDS = [
  {k:'教科書',r:'きょうかしょ',lv:2,ic:'📚',rar:2,go:'thing',cat:'life',f:'学校で つかう 本。毎日 かばんに 入れて もちはこぶよ。',card:false},
  {k:'連絡帳',r:'れんらくちょう',lv:2,ic:'📒',rar:2,go:'thing',cat:'life',f:'先生や おうちの 人に 大事な ことを つたえる ノート。あしたの よていも かくよ。',card:false},
  {k:'国道6号',r:'こくどう6ごう',lv:2,ic:'🛣️',rar:2,go:'place',cat:'place',f:'茨城町を 通る 大きな 道。長岡バイパスなど、まっすぐ のびる 道が あるよ。'},
- {k:'オテントサマ',r:'おてんとさま',lv:2,ic:'☕',rar:3,go:'place',cat:'shop',f:'茨城町に ある カフェ。ゆっくり お茶の 時間を すごせるよ。'},
+ {k:'オテントサマ',r:'おてんとさま',lv:2,ic:'☕',rar:3,go:'place',cat:'shop',f:'茨城町に ある カフェ。ゆっくり お茶の 時間を すごせるよ。',off:1},
  {k:'涸沼前川',r:'ひぬままえがわ',lv:2,ic:'🏞️',rar:2,go:'place',cat:'nature',f:'{涸沼|ひぬま}川と ならんで 町の まん中を ながれる 川。やがて {涸沼|ひぬま}に 入るよ。'},
  {k:'メロン',r:'めろん',lv:1,ic:'🍈',rar:2,go:'food',cat:'shop',f:'茨城県は メロンづくりが さかんな 県。あまくて いい においが するよ。'},
  {k:'農業大学校',r:'のうぎょうだいがっこう',lv:3,ic:'🌱',rar:2,go:'place',cat:'school',f:'長岡に ある、{農業|のうぎょう}を まなぶ 学校。野さいや くだものの そだて方を ならうよ。'},
@@ -642,10 +642,10 @@ const WORDS = [
  {k:'長岡射撃場',r:'ながおかしゃげきじょう',lv:3,ic:'🎯',rar:2,go:'place',cat:'place',f:'長岡に ある、{陸上自衛隊|りくじょうじえいたい}の しせつ。かってに 中に 入っては いけないよ。'},
  {k:'長岡公園',r:'ながおかこうえん',lv:2,ic:'🌳',rar:2,go:'place',cat:'place',f:'長岡に ある 公園。あそんだり さんぽしたり できる ばしょだよ。'},
  {k:'常磐道',r:'じょうばんどう',lv:2,ic:'🛣️',rar:2,go:'place',cat:'place',f:'東京の ほうから 茨城県を 通って、福島県へ むかう 高速道ろ。'},
- {k:'納屋cafe',r:'なやかふぇ',lv:1,ic:'☕',rar:3,go:'place',cat:'shop',f:'{下土師|しもはじ}に ある カフェ。「{納屋|なや}」の 名前が ついているよ。'},
+ {k:'納屋cafe',r:'なやかふぇ',lv:1,ic:'☕',rar:3,go:'place',cat:'shop',f:'{下土師|しもはじ}に ある カフェ。「{納屋|なや}」の 名前が ついているよ。',off:1},
  {k:'熊野神社',r:'くまのじんじゃ',lv:2,ic:'⛩️',rar:2,go:'place',cat:'place',f:'神社では 手を あわせて、ていねいに おまいりしよう。地いきの 人が だいじに している ばしょだよ。'},
- {k:'うおふね',r:'うおふね',lv:1,ic:'🍤',rar:2,go:'place',cat:'shop',f:'{涸沼|ひぬま}の ちかくに ある おみせ。{涸沼|ひぬま}で とれた 魚などが あじわえるよ。'},
- {k:'うなぎや',r:'うなぎや',lv:1,ic:'🍱',rar:2,go:'food',cat:'shop',f:'下石崎に ある、うなぎりょうりの おみせ。'},
+ {k:'うおふね',r:'うおふね',lv:1,ic:'🍤',rar:2,go:'place',cat:'shop',f:'{涸沼|ひぬま}の ちかくに ある おみせ。{涸沼|ひぬま}で とれた 魚などが あじわえるよ。',off:1},
+ {k:'うなぎや',r:'うなぎや',lv:1,ic:'🍱',rar:2,go:'food',cat:'shop',f:'下石崎に ある、うなぎりょうりの おみせ。',off:1},
  {k:'大杉神社',r:'おおすぎじんじゃ',lv:2,ic:'⛩️',rar:3,go:'place',cat:'place',f:'{涸沼|ひぬま}の ほとりに ある 神社。7月の おわりごろ、{広浦|ひろうら}で おまつりが 行われるよ。'},
  {k:'茨城町水道課',r:'いばらきまちすいどうか',lv:3,ic:'💧',rar:2,go:'place',cat:'place',f:'町の {役場|やくば}の 中の 課。みんなの おうちに きれいな 水を とどける しごとを して いるよ。'},
  {k:'涸沼サイクリングロード',r:'ひぬまさいくりんぐろーど',lv:3,ic:'🚲',rar:3,go:'place',cat:'place',f:'{涸沼|ひぬま}の まわりを 自転車で 走れる コース。風を 感じながら 景色を たのしめるよ。'},
