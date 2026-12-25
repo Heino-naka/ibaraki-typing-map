@@ -1508,9 +1508,8 @@ function rainKyuri(host,n,delay,span){
 }
 function kawa(host){const s=document.createElement('div'); s.className='kawa'; s.innerHTML='<svg viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 22Q50 4 100 22T200 22T300 22T400 22T500 22T600 22T700 22T800 22T900 22T1000 22T1100 22T1200 22V60H0z" fill="#4f86cf" stroke="#3a2e4f" stroke-width="4" vector-effect="non-scaling-stroke"/><path d="M0 38Q50 26 100 38T200 38T300 38T400 38T500 38T600 38T700 38T800 38T900 38T1000 38T1100 38T1200 38" fill="none" stroke="#cfe3ff" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>'; host.appendChild(s)}
 // --- タイトル画面の かざり：川から かっぱが そっと顔を出し、右左を見て、また もぐる ---
-// [よこ, 水面の たて, 大きさ]（1920×1080の絵の中の いち）
-const SPOTS=[[930,790,125],[618,712,74],[1825,835,120]];
-let lastSpot=-1;
+// 帆船と メニューの あいだの 水面。[よこ, 水面の たて, 大きさ]（1920×1080の絵の中の いち）
+const SPOT=[922,805,150];
 function ring(x,y,r,d,dl){
   const g=document.createElementNS('http://www.w3.org/2000/svg','ellipse'); g.setAttribute('rx',r); g.setAttribute('ry',r*.26); g.setAttribute('class','ring');
   document.getElementById('kawaScene').appendChild(g); const t='translate('+x+'px,'+y+'px) ';
@@ -1518,8 +1517,7 @@ function ring(x,y,r,d,dl){
 }
 function peek(){
   const svg=document.getElementById('kawaScene'); if(!svg||svg.childElementCount) return;
-  let n; do n=(Math.random()*SPOTS.length)|0; while(n===lastSpot); lastSpot=n;
-  const [x,y,s]=SPOTS[n], NS='http://www.w3.org/2000/svg', w=document.createElementNS(NS,'svg'), k=document.createElementNS(NS,'g');
+  const [x,y,s]=SPOT, NS='http://www.w3.org/2000/svg', w=document.createElementNS(NS,'svg'), k=document.createElementNS(NS,'g');
   // 水面より下は 見えないように、入れものの下のはしで 切る
   w.setAttribute('x',x-s*.75); w.setAttribute('y',y-s*1.2); w.setAttribute('width',s*1.5); w.setAttribute('height',s*1.2); w.setAttribute('overflow','hidden');
   k.innerHTML='<g transform="scale('+s/100+')" stroke="#3a2e4f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+ICONS.tn_kappa+'</g>';
