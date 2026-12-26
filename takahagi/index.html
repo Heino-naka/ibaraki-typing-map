@@ -955,8 +955,8 @@ const T = {};
 
 function toHira(s){return s.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60))}
 const KEN_ALT={'しょ':'じょ','じょ':'しょ'};
-// 案内所・集会所・発電所は「しょ」「じょ」、土岳は「つちたけ」「つちだけ」の どちらで うっても OK
-const altOf=(s,i)=>{const t=s.slice(i,i+2); if(KEN_ALT[t]&&/(あんない|しゅうかい|はつでん)$/.test(s.slice(0,i))) return [t,KEN_ALT[t]]; if(s==='つちたけ'&&i===2) return ['た','だ']; return null};
+// 案内所・集会所・発電所は「しょ」「じょ」、土岳は「つちたけ」「つちだけ」、琵琶墓古墳は「びわはか」「びわばか」の どちらで うっても OK
+const altOf=(s,i)=>{const t=s.slice(i,i+2); if(KEN_ALT[t]&&/(あんない|しゅうかい|はつでん)$/.test(s.slice(0,i))) return [t,KEN_ALT[t]]; if(s==='つちたけ'&&i===2) return ['た','だ']; if(s==='びわはかこふん'&&i===2) return ['は','ば']; return null};
 function makeUnits(kana){
   const s=toHira(kana).replace(/[・\s]/g,''); const u=[];
   for(let i=0;i<s.length;i++){
