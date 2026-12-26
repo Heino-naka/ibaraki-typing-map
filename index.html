@@ -35,6 +35,12 @@ button{font-family:inherit;cursor:pointer;border:0;color:inherit}
 a{color:inherit}
 .app{display:grid;grid-template-columns:clamp(320px,28.5vw,470px) minmax(0,1fr) clamp(340px,30vw,500px);grid-template-areas:"side map list";gap:clamp(10px,1.2vw,22px);height:100vh;height:100dvh;padding:clamp(8px,1.4vh,16px) clamp(10px,1.4vw,22px);max-width:2000px;margin:0 auto}
 /* ---- ひだりの パネル ---- */
+/* いちらんを しまっている とき（はじめは こちら）は、地図を ひろく つかう */
+.app.nolist{grid-template-columns:clamp(340px,32vw,540px) minmax(0,1fr);grid-template-areas:"side map"}
+.app.nolist .listcard{display:none}
+.listbtn{flex:none;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:40px;border-radius:12px;background:#fff;border:2px solid var(--line);box-shadow:0 3px 0 rgba(43,33,64,.25);font-weight:700;font-size:.95em}
+.listbtn:hover{background:#fff3dd}
+.listbtn[aria-expanded=true]{background:#efe7da}
 .side{grid-area:side;display:flex;flex-direction:column;gap:10px;min-height:0}
 .scroll{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:12px;padding-bottom:6px;scrollbar-width:thin;border-radius:18px}
 .scroll>*{flex:none}
@@ -164,6 +170,8 @@ a:focus-visible,button:focus-visible{outline:3px solid #1f5fbf;outline-offset:2p
 /* よこ 2れつ（小さめの 画面・タブレットの よこむき） */
 @media (max-width:1179px){
   .app{grid-template-columns:minmax(300px,390px) minmax(0,1fr);grid-template-areas:"side map" "list map";grid-template-rows:auto 1fr;height:auto;min-height:100vh}
+  .app.nolist{grid-template-columns:minmax(300px,390px) minmax(0,1fr);grid-template-areas:"side map";grid-template-rows:auto}
+  .listcard{scroll-margin-top:10px}
   .scroll,.games{overflow:visible}
   .mapwrap{position:sticky;top:10px;height:calc(100vh - 20px)}
 }
@@ -171,7 +179,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #1f5fbf;outline-offset:2p
 @media (max-width:820px),(max-aspect-ratio:1/1){
   .app{display:flex;flex-direction:column;height:auto;min-height:0}
   .side,.scroll{display:contents}
-  .topbar{order:1}.head{order:2}.progcard{order:3}.mapwrap{order:4}.info{order:5}.listcard{order:6}.notice{order:7}.foot{order:8}
+  .topbar{order:1}.head{order:2}.progcard{order:3}.listbtn{order:4;min-height:48px}.listcard{order:5}.mapwrap{order:6}.info{order:7}.notice{order:8}.foot{order:9}
   .info{scroll-margin-top:10px}
   .mapwrap{position:relative;top:0;height:auto}
   #map{max-height:none;height:auto}
@@ -193,7 +201,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #1f5fbf;outline-offset:2p
   <filter id="roughS" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter>
   <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff7a1f"/></marker>
 </svg>
-<div class="app">
+<div class="app nolist" id="app">
   <aside class="side">
     <div class="topbar">
       <a class="isl" href="https://heino-naka.github.io/asobi-jima/?back=1">🏝️ あそび島へ</a>
@@ -208,6 +216,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #1f5fbf;outline-offset:2p
     <div class="card progcard">
       <div class="prog"><span>あそんだ町</span><span class="big" id="pNum">0<small> / 0</small></span><div class="bar" id="pBar"></div></div>
     </div>
+    <button class="listbtn" id="listBtn" aria-expanded="false" aria-controls="listCard"></button>
     <div class="scroll" id="scroll">
     <div class="card info" id="info"></div>
     <aside class="notice" aria-label="このページについてのおしらせ">
@@ -219,7 +228,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #1f5fbf;outline-offset:2p
       つくった人：<a href="https://heino-naka.github.io/" target="_blank" rel="noopener">へいなか</a></p>
     </div>
   </aside>
-  <section class="card listcard" aria-labelledby="listTitle">
+  <section class="card listcard" id="listCard" aria-labelledby="listTitle">
     <div class="lh"><h2 id="listTitle">あそべる ゲーム</h2>
       <button class="fbtn" data-filter="all" aria-pressed="true">ぜんぶ</button><button class="fbtn" data-filter="yet" aria-pressed="false">まだの 町</button></div>
     <div class="games" id="gameList"></div>
@@ -521,6 +530,17 @@ document.addEventListener('keydown',e=>{
   const t=e.target.closest&&e.target.closest('.town'); if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();ac();select(t.dataset.code)}
   if(e.key==='Escape'&&SEL)select(null);
 });
+// 「あそべる ゲーム」の いちらんを 出す・しまう（ひらくたびに しまった ようすから はじまる）
+function showList(on){
+  $('app').classList.toggle('nolist',!on);
+  $('listBtn').setAttribute('aria-expanded',on);
+  $('listBtn').textContent=on?'✕ いちらんを しまう':'📋 町の いちらんを 見る';
+  VIEW==='full'?viewFull(true):viewTown(VIEW,true); // 地図を あたらしい 広さに 合わせる
+}
+$('listBtn').onclick=()=>{
+  const on=$('app').classList.contains('nolist'); showList(on);
+  if(on&&$('listCard').getBoundingClientRect().top>innerHeight*.6) $('listCard').scrollIntoView({block:'start',behavior:REDUCE?'auto':'smooth'});
+};
 $('sndBtn').onclick=()=>{SEEN.sound=!SEEN.sound;saveSeen();renderSnd();if(SEEN.sound){ac();SE.pick()}};
 function renderSnd(){$('sndBtn').textContent=SEEN.sound?'🔊 おと ON':'🔇 おと OFF'}
 $('aboutBtn').onclick=()=>{
@@ -563,7 +583,7 @@ function celebrate(){
 }
 
 function refresh(){readAll();paintTowns();drawBadges();applyVB();drawSteps();renderProgress();renderInfo();renderGameList()}
-drawSea(); drawTowns(); refresh(); renderSnd(); viewFull(true);
+drawSea(); drawTowns(); refresh(); renderSnd(); showList(false);
 if(DEMO){const d=document.createElement('div');d.className='demo';d.textContent='デモ表示（ほんとうの 記録は つかっていません）';document.body.appendChild(d)}
 celebrate();
 openMado();
