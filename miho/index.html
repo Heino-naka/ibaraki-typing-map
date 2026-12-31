@@ -371,16 +371,32 @@ body{background:linear-gradient(180deg,#a9d8ee 0%,#fdf0d2 55%,#e2f0c4 100%);back
 .burst .bt{color:#ffe38a;-webkit-text-stroke:.24em #3a2a10;paint-order:stroke fill;text-shadow:none;filter:drop-shadow(0 3px 5px rgba(50,30,10,.5))}
 .burst .bh{opacity:1;padding:3px 16px;border-radius:99px;background:#3a2a10}
 /* 下の あんないは、手前の 馬に 重ならないように、右下へ */
-@media (min-aspect-ratio:5/4) and (min-width:1000px) and (min-height:600px){body:has(#title.on) .foot{position:fixed;right:14px;bottom:12px;margin:0;z-index:2}}
-/* 題名は 左下の草の上へ、メニューは 右へ よせる。丘をかける 馬を かくさない */
-@media (min-aspect-ratio:5/4) and (min-width:1000px) and (min-height:600px){
-  #title .heroText{position:fixed;left:max(15.5vw,158px);bottom:clamp(10px,2vh,24px)}
-  #title .hero h1{font-size:clamp(34px,3.7vw,74px);line-height:1.16}
-  #title .sub{margin-top:8px}
+@media (min-aspect-ratio:5/4) and (min-width:760px){body:has(#title.on) .foot{position:fixed;right:14px;bottom:clamp(4px,1.6vh,12px);margin:0;z-index:2;padding:clamp(2px,.8vh,6px) 12px}}
+/* 題名は 左下の草の上へ、メニューは 小さくして 右へ よせる。馬の 顔（画像の 横49〜59%）を かくさない */
+@media (min-aspect-ratio:5/4) and (min-width:760px){
+  #title .heroText{position:fixed;left:max(15.5vw,120px);bottom:clamp(6px,2vh,24px)}
+  #title .hero h1{font-size:clamp(28px,3.7vw,74px);line-height:1.16}
+  #title .sub{margin-top:clamp(3px,1vh,8px)}
   #title .sub br{display:none}
-  #title .menuPanel{position:fixed;--iw:max(100vw,177.8vh);left:calc(50vw + .139*var(--iw));right:max(12px,calc(50vw - .407*var(--iw)));top:45%;transform:translateY(-50%);max-width:none;width:auto;margin:0}
+  #title .menuPanel{position:fixed;--iw:max(100vw,177.8vh);left:calc(50vw + .155*var(--iw));right:max(12px,min(calc(50vw - .395*var(--iw)),calc(50vw - .155*var(--iw) - 262px)));top:calc(50% - clamp(22px,3.5vh,44px));transform:translateY(-50%);max-width:none;width:auto;margin:0;padding:clamp(8px,1.7vh,18px) clamp(10px,1.1vw,20px)}
+  #title .menuPanel .btn{font-size:clamp(12px,1.05vw,17px);min-height:clamp(32px,5.8vh,50px);padding:4px 6px;white-space:nowrap}
+  #title .menuPanel .btn.big{font-size:clamp(17px,1.6vw,26px);min-height:clamp(42px,8.4vh,76px);margin:clamp(6px,1.3vh,14px) 0}
+  #title .menuPanel .btn.small{font-size:clamp(12px,.95vw,15px);min-height:clamp(28px,5vh,42px)}
+  #title .menuPanel .coins{font-size:clamp(12px,1.05vw,17px);padding:3px 8px}
+  #title .menuPanel .menu{gap:clamp(5px,1.1vh,11px)}
 }
-@media (max-aspect-ratio:5/4),(max-width:999px),(max-height:599px){#title br.tw{display:none}}
+/* たて長の 画面：上に 馬の 顔、その下に 題名と メニュー */
+@media (max-aspect-ratio:5/4),(max-width:759px){
+  #title .hero{padding-top:0;margin-top:0}
+  #title .heroText{margin-top:calc(39vh - 14px)}
+  #title .sub br{display:none}
+  #title .menuPanel{padding:10px 14px;margin-top:10px}
+  #title .menuPanel .btn{min-height:40px;padding:5px 8px}
+  #title .menuPanel .btn.big{min-height:54px;margin:8px 0}
+  #title .menuPanel .btn.small{min-height:34px}
+  #title .menuPanel .menu{gap:7px}
+  #title br.tw{display:none}
+}
 
 /* ---- れんしゅう ---- */
 .pracPanel{max-width:760px;margin:0 auto;text-align:center}
