@@ -384,6 +384,26 @@ body{background:linear-gradient(180deg,#a9cdf0 0%,#e6eefb 50%,#fbdfe8 100%);back
 .oyaTxt h3{margin:14px 0 4px;font-size:1.05em}
 .oyaTxt p{margin:0;line-height:1.8}
 .oyaTxt p+p{margin-top:6px}
+/* ==== 配置の調整（絵の主役を かくさない） ==== */
+/* 黄門さまの頭を見せる */
+@keyframes fadeT{from{opacity:0}to{opacity:1}}
+@media (min-aspect-ratio:5/4) and (min-width:760px) and (max-height:599px),(min-aspect-ratio:5/4) and (min-width:760px) and (max-width:1199px){
+  #title{--iw:max(100vw,177.8vh)}
+  #title.on{animation:fadeT .25s ease}
+  body:has(#title.on) .foot{position:fixed;right:12px;bottom:clamp(4px,1.6vh,12px);margin:0;z-index:2;padding:clamp(2px,.8vh,6px) 12px}
+  #title .heroText{position:fixed;left:max(calc(50vw + -0.375*var(--iw)),max(9vw + 20px,112px));top:3vh;bottom:auto;width:auto;max-width:none}
+  #title .hero h1{font-size:clamp(25px,2.75vw,55px);line-height:1.2;white-space:nowrap}
+  #title .hero .sub{margin-top:clamp(3px,1vh,8px);font-size:clamp(12px,1.1vw,18px);line-height:1.5;white-space:nowrap}
+  #title .sub br{display:none}
+  #title .menuPanel{position:fixed;--mw:clamp(262px,24vw,480px);left:min(calc(50vw + 0.150*var(--iw)),calc(100vw - var(--mw) - 10px));right:auto;width:var(--mw);max-width:none;top:15vh;bottom:auto;transform:none;margin:0;padding:clamp(8px,1.7vh,18px) clamp(10px,1.1vw,20px)}
+  #title .menuPanel .btn{font-size:clamp(12px,1.05vw,17px);min-height:clamp(32px,5.8vh,50px);padding:4px 6px;white-space:nowrap}
+  #title .menuPanel .btn.big{font-size:clamp(17px,1.6vw,26px);min-height:clamp(42px,8.4vh,76px);margin:clamp(6px,1.3vh,14px) 0}
+  #title .menuPanel .btn.small{font-size:clamp(12px,.95vw,15px);min-height:clamp(28px,5vh,42px)}
+  #title .menuPanel .coins{font-size:clamp(12px,1.05vw,17px);padding:3px 8px}
+  #title .menuPanel .menu{gap:clamp(5px,1.1vh,11px)}
+  
+}
+/* ==== 配置の調整 ここまで ==== */
 </style>
 </head>
 <body>
