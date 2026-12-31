@@ -1011,7 +1011,8 @@ const T = {};
 function toHira(s){return s.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60))}
 const KEN_ALT={'しょ':'じょ','じょ':'しょ'};
 // 読み方が 2つある ことばは、どちらで うっても OK（直売所＝ちょくばいじょ／ちょくばいしょなど）
-const YOMI2=[['きはらそうしん','じょ','しょ'],['きはらほいく','しょ','じょ'],['おおやほいく','しょ','じょ'],['きはらちゅうざい','しょ','じょ'],['みこまちゅうざい','しょ','じょ'],['ちょくばい','じょ','しょ']];
+const YOMI2=[['きはらそうしん','じょ','しょ'],['きはらほいく','しょ','じょ'],['おおやほいく','しょ','じょ'],['きはらちゅうざい','しょ','じょ'],['みこまちゅうざい','しょ','じょ'],['ちょくばい','じょ','しょ'],['きはらぎおん','まつり','さい']];
+for(const k of ['まつり','さい']) T[k]=[...k].reduce((A,ch)=>A.flatMap(a=>T[ch].map(b=>a+b)),['']); // 木原祇園祭＝きはらぎおんまつり／きはらぎおんさい
 const altOf=(s,i)=>{const y=YOMI2.find(y=>y[0].length===i&&s.startsWith(y[0]+y[1])); return y?[y[1],y[2]]:null};
 function makeUnits(kana){
   const s=toHira(kana).replace(/[・\s]/g,''); const u=[];

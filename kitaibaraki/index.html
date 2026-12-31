@@ -963,10 +963,14 @@ const T = {};
 
 function toHira(s){return s.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60))}
 const KEN_ALT={'しょ':'じょ','じょ':'しょ'}; // 研究所は「けんきゅうしょ」「けんきゅうじょ」の どちらで うっても OK
+// 読み方が 2つ考えられる ことばは、どちらで うっても OK（大津盆船流し＝おおつぼんぶねながし／おおつぼんふねながし）
+const YOMI2=[['おおつぼん','ぶ','ふ','ねながし']];
+const altOf=(s,i)=>{const y=YOMI2.find(y=>y[0].length===i&&s===y[0]+y[1]+y[3]); return y?[y[1],y[2]]:null};
 function makeUnits(kana){
   const s=toHira(kana).replace(/[・\s]/g,''); const u=[];
   for(let i=0;i<s.length;i++){
     const two=s.substr(i,2);
+    const al=altOf(s,i); if(al){const [k,a]=al;u.push({k,c:[...T[k],...T[a]],alt:a});i+=k.length-1;continue}
     if(KEN_ALT[two]&&s.slice(0,i).endsWith('けんきゅう')){const a=KEN_ALT[two];u.push({k:two,c:[...T[two],...T[a]],alt:a});i++;continue}
     if(two.length===2&&T[two]&&'ぁぃぅぇぉゃゅょ'.includes(two[1])){u.push({k:two,c:T[two].slice()});i++;continue}
     if(s[i]==='っ'||s[i]==='ん'){u.push({k:s[i],c:[]});continue}
@@ -1016,7 +1020,7 @@ function guide(m){
 }
 function isAlt(u,b){return !!u.alt&&!!b&&!T[u.k].some(c=>c.startsWith(b))} // 読みと ちがうほうで うっている
 function kanaDone(m){return m.u.slice(0,m.i).map(u=>isAlt(u,u.ch)?u.alt:u.k).join('')}
-function kanaAll(m,kana){const j=m.u.findIndex((u,i)=>isAlt(u,i<m.i?u.ch:i===m.i?m.buf:'')); if(j<0) return kana; const n=m.u.slice(0,j).reduce((a,u)=>a+u.k.length,0); return kana.slice(0,n)+m.u[j].alt+kana.slice(n+2)}
+function kanaAll(m,kana){const j=m.u.findIndex((u,i)=>isAlt(u,i<m.i?u.ch:i===m.i?m.buf:'')); if(j<0) return kana; const n=m.u.slice(0,j).reduce((a,u)=>a+u.k.length,0); return kana.slice(0,n)+m.u[j].alt+kana.slice(n+m.u[j].k.length)}
 function altGap(m){const u=m.u[m.i-1]; if(!u||u.even||!isAlt(u,u.ch)) return 0; u.even=true; return u.c[0].length-u.ch.length} // 案内の うちかたとの キーの数の さ
 // スコア
 function keyPoint(combo,lv){return Math.round(5*Math.min(3,1+Math.floor(combo/25))*(LV_MUL[lv]||1))} // はやさより せいかくさ：1もじの てんは ひかえめ
