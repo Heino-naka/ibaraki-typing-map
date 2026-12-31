@@ -378,6 +378,12 @@ body{background:linear-gradient(180deg,#22357f 0%,#6f94d2 48%,#dbe9f7 100%);back
 .oyaTxt h3{margin:14px 0 4px;font-size:1.05em}
 .oyaTxt p{margin:0;line-height:1.8}
 .oyaTxt p+p{margin-top:6px}
+/* ===== 見え方の調整（スタートの文字・せいかくさ ボーナス）===== */
+.cnum.go{white-space:nowrap;letter-spacing:0;font-size:min(7.6vh,10vw)}
+@keyframes abpop{0%{transform:translate(-50%,-50%) scale(.5);opacity:0}70%{transform:translate(-50%,-50%) scale(1.1)}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+@keyframes about{to{opacity:0;visibility:hidden}}
+.accfx .abanner{animation:abpop .7s ease,about .4s ease 1.7s forwards}
+/* ===== 見え方の調整 おわり ===== */
 </style>
 </head>
 <body>

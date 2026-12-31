@@ -405,6 +405,12 @@ body{background:linear-gradient(180deg,#7fc4ec 0%,#cfeaf8 50%,#ffd9a0 100%);back
 /* しらすは、右から左へ泳いでいく（上下には動かさない） */
 .kr{top:50%;bottom:auto;left:auto!important;right:-18vmin;animation:krswim linear forwards}
 @keyframes krswim{0%{transform:translate(0,0) rotate(0)}20%{transform:translate(-26vw,-1.6vh) rotate(-3deg)}40%{transform:translate(-52vw,1.6vh) rotate(3deg)}60%{transform:translate(-78vw,-1.6vh) rotate(-3deg)}80%{transform:translate(-104vw,1.6vh) rotate(3deg)}100%{transform:translate(-132vw,0) rotate(0)}}
+/* ===== 見え方の調整（スタートの文字・せいかくさ ボーナス）===== */
+.cnum.go{white-space:nowrap;letter-spacing:0;font-size:min(7.6vh,10vw)}
+@keyframes abpop{0%{transform:translate(-50%,-50%) scale(.5);opacity:0}70%{transform:translate(-50%,-50%) scale(1.1)}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+@keyframes about{to{opacity:0;visibility:hidden}}
+.accfx .abanner{animation:abpop .7s ease,about .4s ease 1.7s forwards}
+/* ===== 見え方の調整 おわり ===== */
 </style>
 </head>
 <body>
