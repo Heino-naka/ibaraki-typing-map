@@ -372,14 +372,37 @@ body{background:linear-gradient(180deg,#a9cde6 0%,#f3e6cf 60%,#ffdca0 100%);back
 #title .btn[data-go="zukan"]{white-space:nowrap;letter-spacing:0;padding-left:6px;padding-right:6px}
 .burst .bt{color:#ffe38a;-webkit-text-stroke:.24em #1f4d31;paint-order:stroke fill;text-shadow:none;filter:drop-shadow(0 3px 5px rgba(20,44,30,.5))}
 .burst .bh{opacity:1;padding:3px 16px;border-radius:99px;background:#1f4d31}
-/* 下の あんないは、田んぼの 鳥に 重ならないように、右下へ */
-@media (min-aspect-ratio:5/4) and (min-width:1000px) and (min-height:600px){body:has(#title.on) .foot{position:fixed;right:14px;bottom:12px;margin:0;z-index:2}}
-/* 題名は 左上の空へ、メニューは 右へ よせる。まんなかに おりてくる オオヒシクイを かくさない */
-@media (min-aspect-ratio:5/4) and (min-width:1000px) and (min-height:600px){
-  #title .heroText{position:fixed;left:max(15vw,158px);top:clamp(26px,8vh - 24px,90px)}
-  #title .hero h1{font-size:clamp(34px,3.7vw,74px);line-height:1.16}
+/* 横長の画面：題名は 左上の空へ、メニューは 小さくして 右へ、下の あんないは 右下へ。まんなかの オオヒシクイと、うしろを とぶ 鳥の 顔を かくさない */
+@media (min-aspect-ratio:5/4) and (min-width:760px){
+  body:has(#title.on) .foot{position:fixed;right:12px;bottom:10px;margin:0;z-index:2}
+  #title .heroText{position:fixed;left:max(15vw,112px);top:clamp(12px,8vh - 24px,90px)}
+  #title .hero h1{font-size:clamp(28px,3.7vw,74px);line-height:1.16}
   #title .sub{margin-top:8px}
-  #title .menuPanel{position:fixed;--iw:max(100vw,177.8vh);left:calc(50vw + .139*var(--iw));right:max(12px,calc(50vw - .407*var(--iw)));top:45%;transform:translateY(-50%);max-width:none;width:auto;margin:0}
+  #title .menuPanel{position:fixed;--iw:max(100vw,177.8vh);left:min(calc(50vw + .198*var(--iw)),calc(100vw - 284px));right:max(12px,calc(50vw - .462*var(--iw)));top:45%;transform:translateY(-50%);max-width:none;width:auto;margin:0;padding:clamp(10px,1.3vw,26px)}
+  #title .menuPanel .btn{padding-left:6px;padding-right:6px;white-space:nowrap}
+  #title .menu{gap:clamp(6px,1.1vh,12px)}
+}
+@media (min-aspect-ratio:5/4) and (min-width:760px) and (max-width:1199px){#title .menuPanel .btn:not(.big){font-size:13.5px}}
+@media (min-aspect-ratio:5/4) and (min-width:760px) and (max-height:599px){
+  #title .menuPanel{padding:10px 12px;top:44%}
+  #title .menuPanel .btn{min-height:38px;padding-top:5px;padding-bottom:5px}
+  #title .menuPanel .btn.big{min-height:52px;margin:8px 0 10px}
+}
+@media (min-aspect-ratio:5/4) and (min-width:760px) and (max-height:449px){
+  #title .menuPanel{top:42%}
+  #title .menuPanel .btn{min-height:34px;padding-top:3px;padding-bottom:3px}
+  #title .menuPanel .btn.big{min-height:44px;margin:6px 0 8px}
+  #title .foot,body:has(#title.on) .foot{font-size:10px;line-height:1.5;padding:3px 10px}
+}
+/* たて長の画面：絵を 少し 上へ 上げて、題名と メニューの あいだに オオヒシクイを 見せる */
+@media (max-aspect-ratio:5/4){
+  body:has(#title.on) .scene img{height:118%;margin-top:-18vh}
+  #title .heroText{min-height:calc(54vh - 20px);display:flex;flex-direction:column;align-items:center}
+  #title .heroText h1{margin-top:clamp(0px,11vh,120px)}
+  #title .menuPanel{padding:10px 12px}
+  #title .menuPanel .btn{min-height:40px;padding-top:6px;padding-bottom:6px}
+  #title .menuPanel .btn.big{min-height:54px;margin:8px 0 10px}
+  #title .menu{gap:7px}
 }
 @media (max-aspect-ratio:5/4),(max-width:999px),(max-height:599px){#title br.tw{display:none}}
 
