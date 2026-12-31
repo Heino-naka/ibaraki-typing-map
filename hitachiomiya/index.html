@@ -397,6 +397,12 @@ body{background:linear-gradient(180deg,#5cc4d8 0%,#d3f3f3 55%,#a9d06a 100%);back
 @keyframes sbk{0%{opacity:1;transform:translate(0,0);animation-timing-function:ease-out}45%{opacity:1;transform:translate(calc(var(--x)*.55),var(--y));animation-timing-function:ease-in}100%{opacity:0;transform:translate(var(--x),16px)}}
 /* 題名が長いので、上の札は1行におさめる */
 .hero h1 small{font-size:.4em;letter-spacing:.08em;white-space:nowrap}
+/* ===== 見え方の調整（スタートの文字・せいかくさ ボーナス）===== */
+.cnum.go{white-space:nowrap;letter-spacing:0;font-size:min(7.6vh,10vw)}
+@keyframes abpop{0%{transform:translate(-50%,-50%) scale(.5);opacity:0}70%{transform:translate(-50%,-50%) scale(1.1)}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+@keyframes about{to{opacity:0;visibility:hidden}}
+.accfx .abanner{animation:abpop .7s ease,about .4s ease 1.7s forwards}
+/* ===== 見え方の調整 おわり ===== */
 </style>
 </head>
 <body>
